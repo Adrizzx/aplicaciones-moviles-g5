@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@drawable/ic_home"
+        android:title="Inicio" />
+    <item
+        android:id="@+id/nav_actividad"
+        android:icon="@drawable/ic_walk"
+        android:title="Actividad" />
+    <item
+        android:id="@+id/nav_resumen"
+        android:icon="@drawable/ic_chart"
+        android:title="Resumen" />
+</menu>
