@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- paleta de marca CaminaFit (verdes) -->
+    <color name="marca_oscuro">#064E3B</color>
+    <color name="marca">#059669</color>
+    <color name="marca_medio">#047857</color>
+    <color name="marca_acento">#A3E635</color>
+    <color name="marca_claro">#DCFCE7</color>
+    <color name="marca_suave">#F0FDF4</color>
+
+    <!-- colores generales de las pantallas -->
+    <color name="inicio_fondo">#F4F7F5</color>
+    <color name="inicio_blanco">#FFFFFF</color>
+    <color name="inicio_texto">#0F172A</color>
+    <color name="inicio_secundario">#64748B</color>
+    <color name="inicio_borde">#E2E8F0</color>
+    <color name="inicio_azul">#0EA5E9</color>
+    <color name="inicio_azul_claro">#E0F2FE</color>
+    <color name="inicio_naranja">#F97316</color>
+
+    <!-- barra de navegacion inferior -->
+    <color name="nav_inactivo">#D9FFFFFF</color>
+</resources>

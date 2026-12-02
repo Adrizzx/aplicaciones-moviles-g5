@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fondo del encabezado: degradado horizontal verde
+     (los mismos colores que la onda, para que empalmen) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:startColor="#064E3B"
+        android:centerColor="#047857"
+        android:endColor="#059669" />
+</shape>

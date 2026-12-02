@@ -5,9 +5,17 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo"
+    android:background="@color/inicio_fondo"
     android:orientation="vertical"
     tools:context=".MainActivity">
+
+    <!-- franja detras de la barra de estado: mismo degradado del encabezado
+         (su alto se ajusta desde MainActivity) -->
+    <View
+        android:id="@+id/fondoBarraEstado"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/inicio_encabezado" />
 
     <!-- aqui se cargan las pantallas Inicio, Actividad y Resumen -->
     <androidx.fragment.app.FragmentContainerView
@@ -16,13 +24,18 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- navegacion inferior -->
+    <!-- navegacion inferior: degradado verde con pildora lima en la pestana activa -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
-        app:elevation="12dp"
+        android:background="@drawable/nav_fondo"
+        app:backgroundTint="@null"
+        app:elevation="0dp"
+        app:itemActiveIndicatorStyle="@style/Widget.CaminaFit.NavIndicador"
+        app:itemIconTint="@color/nav_icono"
+        app:itemTextColor="@color/nav_texto"
+        app:itemTextAppearanceActive="@style/TextAppearance.CaminaFit.NavActivo"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/menu_navegacion" />
 

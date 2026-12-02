@@ -12,6 +12,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
@@ -34,6 +35,7 @@ public class ActividadFragment extends Fragment implements CaminataControlador.L
 
     private TextView txtEstado, txtPasos, txtMeta, txtTiempo, txtDistancia, txtCalorias, txtSensorUsado;
     private CircularProgressIndicator progreso;
+    private TextView txtPorcentaje;
     private MaterialButton btnIniciar, btnPausar, btnFinalizar, btnNueva;
     private View filaBotones;
 
@@ -63,6 +65,7 @@ public class ActividadFragment extends Fragment implements CaminataControlador.L
         txtCalorias = view.findViewById(R.id.txtCalorias);
         txtSensorUsado = view.findViewById(R.id.txtSensorUsado);
         progreso = view.findViewById(R.id.progreso);
+        txtPorcentaje = view.findViewById(R.id.txtPorcentaje);
         btnIniciar = view.findViewById(R.id.btnIniciar);
         btnPausar = view.findViewById(R.id.btnPausar);
         btnFinalizar = view.findViewById(R.id.btnFinalizar);
@@ -129,28 +132,37 @@ public class ActividadFragment extends Fragment implements CaminataControlador.L
     }
 
     private void confirmarFinalizar() {
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Finalizar caminata")
-                .setMessage("Se guardara la sesion y ya no se podran sumar mas pasos.")
-                .setNegativeButton("Cancelar", null)
-                .setPositiveButton("Finalizar", (d, w) -> {
-                    Sesion s = controlador.finalizar();
-                    if (s != null) mostrarResumen(s);
-                })
-                .show();
+        View contenido = getLayoutInflater().inflate(R.layout.dialogo_finalizar_caminata, null);
+        AlertDialog dialogo = new MaterialAlertDialogBuilder(requireContext())
+                .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.dialogo_caminata_fondo))
+                .setView(contenido)
+                .create();
+        contenido.findViewById(R.id.dialogoCancelar).setOnClickListener(v -> dialogo.dismiss());
+        contenido.findViewById(R.id.dialogoFinalizar).setOnClickListener(v -> {
+            dialogo.dismiss();
+            Sesion sesion = controlador.finalizar();
+            if (sesion != null) mostrarResumen(sesion);
+        });
+        dialogo.show();
     }
 
     private void mostrarResumen(Sesion s) {
-        String texto = String.format(Locale.US,
-                "Pasos: %,d\nDuracion: %s\nDistancia: %.2f km\nCalorias: %.1f kcal",
-                s.getPasos(), Calculadora.formatoTiempo(s.getDuracionSeg()),
-                s.getDistanciaKm(), s.getCalorias());
+        View contenido = getLayoutInflater().inflate(R.layout.dialogo_caminata_guardada, null);
+        TextView pasos = contenido.findViewById(R.id.dialogoPasos);
+        TextView duracion = contenido.findViewById(R.id.dialogoDuracion);
+        TextView distancia = contenido.findViewById(R.id.dialogoDistancia);
+        TextView calorias = contenido.findViewById(R.id.dialogoCalorias);
+        pasos.setText(String.format(Locale.US, "%,d", s.getPasos()));
+        duracion.setText(Calculadora.formatoTiempo(s.getDuracionSeg()));
+        distancia.setText(String.format(Locale.US, "%.2f km", s.getDistanciaKm()));
+        calorias.setText(String.format(Locale.US, "%.1f kcal", s.getCalorias()));
 
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Caminata guardada")
-                .setMessage(texto)
-                .setPositiveButton("Aceptar", null)
-                .show();
+        AlertDialog dialogo = new MaterialAlertDialogBuilder(requireContext())
+                .setBackground(ContextCompat.getDrawable(requireContext(), R.drawable.dialogo_caminata_fondo))
+                .setView(contenido)
+                .create();
+        contenido.findViewById(R.id.dialogoAceptar).setOnClickListener(v -> dialogo.dismiss());
+        dialogo.show();
     }
 
     // ---------- pantalla ----------
@@ -164,7 +176,10 @@ public class ActividadFragment extends Fragment implements CaminataControlador.L
         txtPasos.setText(String.format(Locale.US, "%,d", pasos));
         txtMeta.setText(String.format(Locale.US, "Meta: %,d pasos", meta));
         progreso.setMax(meta);
-        progreso.setProgressCompat(Math.min(pasos, meta), true);
+        int pasosHaciaMeta = Math.min(pasos, meta);
+        progreso.setProgressCompat(pasosHaciaMeta, true);
+        int porcentaje = meta > 0 ? Math.round(100f * pasosHaciaMeta / meta) : 0;
+        txtPorcentaje.setText(getString(R.string.actividad_porcentaje_meta, porcentaje));
 
         txtTiempo.setText(Calculadora.formatoTiempo(controlador.getTiempoSeg()));
         txtDistancia.setText(String.format(Locale.US, "%.2f km", controlador.getDistanciaKm()));
@@ -185,20 +200,24 @@ public class ActividadFragment extends Fragment implements CaminataControlador.L
 
         switch (estado) {
             case ACTIVA:
-                ponerEstado("Caminando", R.color.primario, R.color.primario_claro);
+                ponerEstado("Caminando", R.color.marca_oscuro, R.color.marca_claro);
                 btnPausar.setText("Pausar");
+                btnPausar.setBackgroundTintList(ContextCompat.getColorStateList(requireContext(), R.color.actividad_pausa_fondo));
+                btnPausar.setIconTintResource(R.color.inicio_naranja);
                 btnPausar.setIconResource(R.drawable.ic_pause);
                 break;
             case PAUSADA:
-                ponerEstado("En pausa", R.color.naranja, R.color.naranja_claro);
+                ponerEstado("En pausa", R.color.inicio_texto, R.color.naranja_claro);
                 btnPausar.setText("Continuar");
+                btnPausar.setBackgroundTintList(ContextCompat.getColorStateList(requireContext(), R.color.marca_claro));
+                btnPausar.setIconTintResource(R.color.marca);
                 btnPausar.setIconResource(R.drawable.ic_play);
                 break;
             case FINALIZADA:
-                ponerEstado("Sesion finalizada", R.color.azul, R.color.azul_claro);
+                ponerEstado("Sesión finalizada", R.color.marca_oscuro, R.color.inicio_azul_claro);
                 break;
             default:
-                ponerEstado("Lista para iniciar", R.color.texto_suave, R.color.gris_claro);
+                ponerEstado("Lista para iniciar", R.color.inicio_texto, R.color.inicio_borde);
                 break;
         }
     }

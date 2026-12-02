@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tarjeta de totales: degradado verde con circulos translucidos de adorno -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#064E3B"
+                android:centerColor="#047857"
+                android:endColor="#10B981" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+    <item
+        android:width="140dp"
+        android:height="140dp"
+        android:gravity="top|end"
+        android:right="-40dp"
+        android:top="-60dp">
+        <shape android:shape="oval">
+            <solid android:color="#14FFFFFF" />
+        </shape>
+    </item>
+    <item
+        android:width="70dp"
+        android:height="70dp"
+        android:gravity="bottom|end"
+        android:right="60dp"
+        android:bottom="-30dp">
+        <shape android:shape="oval">
+            <solid android:color="#0FFFFFFF" />
+        </shape>
+    </item>
+</layer-list>

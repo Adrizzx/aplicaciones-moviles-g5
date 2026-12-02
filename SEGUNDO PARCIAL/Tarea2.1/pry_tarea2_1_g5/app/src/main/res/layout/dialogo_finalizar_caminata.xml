@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="12dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Finalizar caminata"
+            android:textSize="26sp"
+            android:textColor="@color/marca_oscuro"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:accessibilityHeading="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Se guardará la sesión y ya no se podrán sumar más pasos."
+            android:textSize="16sp"
+            android:textColor="@color/inicio_texto"
+            android:layout_marginTop="8dp"
+            android:gravity="center" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="18dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dialogoCancelar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:text="Cancelar"
+                android:textColor="@color/marca_oscuro"
+                android:textStyle="bold"
+                app:backgroundTint="@color/marca_suave"
+                app:cornerRadius="26dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="5dp"
+                app:strokeColor="@color/marca"
+                app:strokeWidth="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dialogoFinalizar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:text="Finalizar"
+                android:textColor="@color/inicio_blanco"
+                android:textStyle="bold"
+                app:backgroundTint="@color/actividad_finalizar_fondo"
+                app:cornerRadius="26dp"
+                app:icon="@drawable/ic_stop"
+                app:iconGravity="textStart"
+                app:iconTint="@color/inicio_blanco"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

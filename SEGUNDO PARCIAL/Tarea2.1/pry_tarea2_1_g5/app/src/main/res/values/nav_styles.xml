@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.CaminaFit.NavIndicador" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/marca_acento</item>
+    </style>
+
+    <!-- texto de la pestana seleccionada en negrita -->
+    <style name="TextAppearance.CaminaFit.NavActivo" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

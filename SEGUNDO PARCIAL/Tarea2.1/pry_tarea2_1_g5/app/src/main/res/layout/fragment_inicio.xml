@@ -3,302 +3,487 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo"
+    android:background="@color/inicio_fondo"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <!-- encabezado -->
+        android:orientation="vertical">
+        <!-- encabezado: degradado verde, titulo e ilustracion -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_header"
-            android:elevation="4dp"
-            android:orientation="vertical"
-            android:padding="24dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Hola, caminante"
-                android:textColor="@color/blanco_suave"
-                android:textSize="15sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="CaminaFit"
-                android:textColor="@color/white"
-                android:textSize="34sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Cuenta tus pasos y cuida tu salud"
-                android:textColor="@color/blanco_suave"
-                android:textSize="14sp" />
-
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/inicio_encabezado"
+            android:paddingStart="22dp"
+            android:paddingEnd="14dp"
+            android:paddingTop="18dp"
+            android:paddingBottom="4dp">
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_caja"
-                android:backgroundTint="@color/blanco_transparente"
-                android:orientation="horizontal"
-                android:padding="14dp">
-
-                <LinearLayout
-                    android:layout_width="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Pasos de hoy"
-                        android:textColor="@color/blanco_suave"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/txtPasosHoy"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textColor="@color/white"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginHorizontal="12dp"
-                    android:background="@color/blanco_transparente" />
-
+                    android:text="Hola, caminante 👋"
+                    android:textSize="14sp"
+                    android:textColor="@color/blanco_suave" />
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
+                    android:orientation="horizontal">
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Calorias de hoy"
-                        android:textColor="@color/blanco_suave"
-                        android:textSize="12sp" />
-
+                        android:text="Camina"
+                        android:textSize="36sp"
+                        android:textColor="@color/inicio_blanco"
+                        android:textStyle="bold|italic" />
                     <TextView
-                        android:id="@+id/txtCaloriasHoy"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0.0 kcal"
-                        android:textColor="@color/white"
-                        android:textSize="24sp"
-                        android:textStyle="bold" />
+                        android:text="Fit"
+                        android:textSize="36sp"
+                        android:textColor="@color/marca_acento"
+                        android:textStyle="bold|italic" />
                 </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Cuenta tus pasos y cuida tu salud"
+                    android:textSize="14sp"
+                    android:textColor="@color/inicio_blanco" />
             </LinearLayout>
+            <ImageView
+                android:layout_width="120dp"
+                android:layout_height="96dp"
+                android:src="@drawable/ilustracion_caminante"
+                android:importantForAccessibility="no" />
         </LinearLayout>
 
-        <!-- sensor -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- borde ondulado del encabezado -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:src="@drawable/encabezado_onda" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
-
+            android:layout_marginTop="0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:padding="14dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="16dp">
-
-                <ImageView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_circulo"
-                    android:backgroundTint="@color/azul_claro"
-                    android:padding="10dp"
-                    android:src="@drawable/ic_info"
-                    app:tint="@color/azul" />
-
-                <LinearLayout
+                android:gravity="center_vertical">
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
+                    android:layout_marginEnd="5dp"
+                    app:cardBackgroundColor="@color/inicio_blanco"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Sensor del dispositivo"
-                        android:textColor="@color/texto"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/txtSensor"
-                        android:layout_width="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:minHeight="72dp"
+                        android:padding="10dp">
+                        <ImageView
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_circulo"
+                            android:backgroundTint="@color/marca_claro"
+                            android:padding="10dp"
+                            android:src="@drawable/inicio_ic_pasos"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/marca"
+                            android:layout_marginEnd="10dp" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Pasos de hoy"
+                                android:textSize="12sp"
+                                android:textColor="@color/inicio_texto"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:textSize="20sp"
+                                android:textColor="@color/inicio_texto"
+                                android:id="@+id/txtPasosHoy"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="5dp"
+                    app:cardBackgroundColor="@color/inicio_blanco"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="3dp"
+                    app:strokeWidth="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/texto_suave"
-                        android:textSize="13sp" />
-                </LinearLayout>
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:minHeight="72dp"
+                        android:padding="10dp">
+                        <ImageView
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_circulo"
+                            android:backgroundTint="@color/naranja_claro"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_fire"
+                            android:importantForAccessibility="no"
+                            app:tint="@color/inicio_naranja"
+                            android:layout_marginEnd="10dp" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Calorías de hoy"
+                                android:textSize="12sp"
+                                android:textColor="@color/inicio_texto"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0.0 kcal"
+                                android:textSize="20sp"
+                                android:textColor="@color/inicio_texto"
+                                android:id="@+id/txtCaloriasHoy"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- configuracion -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:strokeWidth="0dp">
-
-            <LinearLayout
+            
+            <!-- sensor -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Configuracion"
-                    android:textColor="@color/texto"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="Valores usados para calcular distancia y calorias"
-                    android:textColor="@color/texto_suave"
-                    android:textSize="13sp" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilLongitud"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:hint="Longitud del paso (m)"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etLongitud"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilFactor"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:hint="Factor de consumo (kcal por km)"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etFactor"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="numberDecimal" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilMeta"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:hint="Meta de pasos"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etMeta"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="number" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.switchmaterial.SwitchMaterial
-                    android:id="@+id/swAcelerometro"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="Usar acelerometro (modo prueba)"
-                    android:textColor="@color/texto" />
-
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/inicio_blanco"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp">
+            
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_caja"
-                    android:backgroundTint="@color/primario_claro"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+            
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/bg_circulo"
+                        android:backgroundTint="@color/inicio_azul_claro"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_info"
+                        app:tint="@color/inicio_azul" />
+            
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+            
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sensor del dispositivo"
+                            android:textColor="@color/inicio_texto"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+            
+                        <TextView
+                            android:id="@+id/txtSensor"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/inicio_secundario"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            
+            <!-- configuracion -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@color/inicio_fondo"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+            
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="12dp">
-
+            
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Distancia = pasos x longitud del paso"
-                        android:textColor="@color/primario_oscuro"
-                        android:textSize="13sp" />
-
+                        android:text="Configuración"
+                        android:textColor="@color/inicio_texto"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+            
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Calorias = distancia (km) x factor"
-                        android:textColor="@color/primario_oscuro"
+                        android:layout_marginBottom="8dp"
+                        android:text="Valores usados para calcular distancia y calorías"
+                        android:textColor="@color/inicio_secundario"
                         android:textSize="13sp" />
+            
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_circulo"
+                            android:backgroundTint="@color/marca_claro"
+                            android:importantForAccessibility="no"
+                            android:padding="7dp"
+                            android:src="@drawable/inicio_ic_regla"
+                            app:tint="@color/marca" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilLongitud"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="Longitud del paso (m)"
+                            app:expandedHintEnabled="false"
+                            app:boxStrokeColor="@color/inicio_campo"
+                            app:boxBackgroundColor="@color/inicio_blanco"
+                            app:boxCornerRadiusBottomEnd="14dp"
+                            app:boxCornerRadiusBottomStart="14dp"
+                            app:boxCornerRadiusTopEnd="14dp"
+                            app:boxCornerRadiusTopStart="14dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etLongitud"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="52dp"
+                                android:textColor="@color/inicio_texto"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+            
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_circulo"
+                            android:backgroundTint="@color/naranja_claro"
+                            android:importantForAccessibility="no"
+                            android:padding="7dp"
+                            android:src="@drawable/ic_fire"
+                            app:tint="@color/inicio_naranja" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilFactor"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="Factor de consumo (kcal por km)"
+                            app:expandedHintEnabled="false"
+                            app:boxStrokeColor="@color/inicio_campo"
+                            app:boxBackgroundColor="@color/inicio_blanco"
+                            app:boxCornerRadiusBottomEnd="14dp"
+                            app:boxCornerRadiusBottomStart="14dp"
+                            app:boxCornerRadiusTopEnd="14dp"
+                            app:boxCornerRadiusTopStart="14dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etFactor"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="52dp"
+                                android:textColor="@color/inicio_texto"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:inputType="numberDecimal" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+            
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_circulo"
+                            android:backgroundTint="@color/marca_claro"
+                            android:importantForAccessibility="no"
+                            android:padding="7dp"
+                            android:src="@drawable/inicio_ic_meta"
+                            app:tint="@color/marca" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/tilMeta"
+                            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:hint="Meta de pasos"
+                            app:expandedHintEnabled="false"
+                            app:boxStrokeColor="@color/inicio_campo"
+                            app:boxBackgroundColor="@color/inicio_blanco"
+                            app:boxCornerRadiusBottomEnd="14dp"
+                            app:boxCornerRadiusBottomStart="14dp"
+                            app:boxCornerRadiusTopEnd="14dp"
+                            app:boxCornerRadiusTopStart="14dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/etMeta"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="52dp"
+                                android:textColor="@color/inicio_texto"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:inputType="number" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+            
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swAcelerometro"
+                        android:drawableStart="@drawable/inicio_ic_telefono"
+                        android:drawablePadding="10dp"
+                        android:drawableTint="@color/marca"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Usar acelerómetro (modo prueba)"
+                        app:trackTint="@color/inicio_pista"
+                        app:thumbTint="@color/inicio_blanco"
+                        app:useMaterialThemeColors="false"
+                        android:textColor="@color/inicio_texto" />
+            
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_caja"
+                        android:backgroundTint="@color/marca_suave"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+            
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="10dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/inicio_ic_calculadora"
+                            app:tint="@color/marca" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Distancia = pasos × longitud del paso"
+                                android:textColor="@color/marca_oscuro"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Calorías = distancia (km) × factor"
+                                android:textColor="@color/marca_oscuro"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+            
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGuardar"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="16dp"
+                        android:text="Guardar configuración"
+                        android:textColor="@color/marca_oscuro"
+                        app:strokeColor="@color/marca_oscuro"
+                        app:cornerRadius="14dp" />
                 </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnGuardar"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="16dp"
-                    android:text="Guardar configuracion"
-                    app:cornerRadius="14dp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnEmpezar"
-            android:layout_width="match_parent"
-            android:layout_height="62dp"
-            android:layout_marginTop="20dp"
-            android:text="Empezar a caminar"
-            android:textSize="16sp"
-            app:cornerRadius="16dp"
-            app:icon="@drawable/ic_walk"
-            app:iconGravity="textStart" />
-
+            </com.google.android.material.card.MaterialCardView>
+            
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEmpezar"
+                android:layout_width="match_parent"
+                android:layout_height="62dp"
+                android:layout_marginTop="20dp"
+                android:text="Empezar a caminar"
+                android:textColor="@color/inicio_blanco"
+                app:backgroundTint="@color/marca"
+                app:iconTint="@color/inicio_blanco"
+                android:textSize="16sp"
+                app:cornerRadius="16dp"
+                app:icon="@drawable/ic_walk"
+                app:iconGravity="textStart" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

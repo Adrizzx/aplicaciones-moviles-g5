@@ -6,7 +6,7 @@
         android:title="Inicio" />
     <item
         android:id="@+id/nav_actividad"
-        android:icon="@drawable/ic_walk"
+        android:icon="@drawable/ic_actividad"
         android:title="Actividad" />
     <item
         android:id="@+id/nav_resumen"

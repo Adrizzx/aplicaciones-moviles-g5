@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="inicio_morado">#8B5CF6</color>
+    <color name="inicio_rojo">#EF4444</color>
+    <color name="actividad_pausa_fondo">#FFE0B2</color>
+    <color name="actividad_finalizar_fondo">#FF6B6B</color>
+    <string name="actividad_porcentaje_meta">%1$d%%</string>
+    <color name="tarjeta_fondo">#FFFFFF</color>
+    <color name="tarjeta_borde">#E4E7F2</color>
+</resources>
